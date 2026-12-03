@@ -77,6 +77,11 @@ function verifyGate(text: string): string[] {
   if (!/the stars call/i.test(trimmed))
     problems.push('output does not close on the stars\' verdict ("the stars call ...")');
 
+  // No links in the line: the judge reads text alone, and a URL is
+  // noise that buys nothing in a horoscope.
+  if (/https?:\/\/|www\./i.test(trimmed))
+    problems.push("output contains a URL");
+
   // Reject stock astrology and stock trading clichés: fresh phrasing wins.
   const lower = trimmed.toLowerCase();
   const cliches = [
